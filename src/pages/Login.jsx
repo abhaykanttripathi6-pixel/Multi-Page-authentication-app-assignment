@@ -17,16 +17,16 @@ const Login = () => {
     const [error, setError] = useState(null);
 
     const validateFormData = () => {
-        let err;
+
         const { emailAddress, password } = formData;
 
-        if (!emailAddress || !password) return err = 'Please fill all the required field.'
+        const user = state.find(data => data.emailAddress.trim() === emailAddress.trim() && data.password === password);
+        
+        if (!user) {
+            return "Invalid email address or password.";
+        }
 
-        if (!state.find(data => data.emailAddress.trim() === emailAddress.trim()) && !state.find(data => data.password.trim() === password.trim())) return err = 'Invalid email address and password';
-
-        if (!state.find(data => data.emailAddress.trim() === emailAddress.trim())) return err = 'Invalid email address';
-
-        if (!state.find(data => data.password.trim() === password.trim())) return err = 'Password is wrong.';
+        return null;
 
     }
 

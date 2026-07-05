@@ -1,4 +1,4 @@
-import React, { Children, createContext, useContext, useEffect, useReducer } from 'react';
+import React, { createContext, useContext, useEffect, useReducer } from 'react';
 import AuthReducer from '../reducer/AuthReducer'
 
 const AuthContext = createContext();

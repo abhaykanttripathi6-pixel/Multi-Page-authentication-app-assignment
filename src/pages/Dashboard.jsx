@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { NavLink } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import Overview from '../components/Overview';
 import Employees from '../components/Employees';
