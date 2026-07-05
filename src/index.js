@@ -3,11 +3,20 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { BrowserRouter } from 'react-router-dom';
+import { EmployeeContext } from './context/EmployeeContext';
+import { AuthProvider } from './context/AuthProvider';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <AuthProvider>
+      <EmployeeContext>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </EmployeeContext>
+    </AuthProvider>
   </React.StrictMode>
 );
 
