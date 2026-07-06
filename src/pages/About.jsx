@@ -78,14 +78,12 @@ const About = () => {
 export default About
 
 const AboutWrapper = styled.div`
-    padding: 3rem 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 3rem;
 
     .heading-info{
-        padding: 1rem;
+        padding: 3rem;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -232,7 +230,6 @@ const AboutWrapper = styled.div`
     }
 
     @media (max-width: 62rem){
-        padding: 2rem 0;
         gap: 2rem;
 
         .heading-info{
@@ -310,7 +307,6 @@ const AboutWrapper = styled.div`
     }
 
     @media (max-width: 43rem){
-        padding: 2rem 0;
         gap: 2rem;
 
         .heading-info{

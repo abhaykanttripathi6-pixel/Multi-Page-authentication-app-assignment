@@ -77,7 +77,7 @@ const SalaryWrapper = styled.div`
 
     @media (max-width: 35rem){
         button{
-            padding: 0.5rem;
+            padding: 0.4rem 0.3rem;
         }
     }
 `

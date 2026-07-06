@@ -239,7 +239,6 @@ const EmployeesWrapper = styled.div`
     }
 
     button{
-      /* height: 45%; */
       padding: 0.5rem 0.6rem;
       border: 2px solid rgb(38, 86, 218);
       background-color: rgb(38, 86, 218);
@@ -496,10 +495,6 @@ const EmployeesWrapper = styled.div`
     gap: 2rem;
 
     .header{
-      /* display: flex;
-      justify-content: space-between;
-      align-items: center; */
-
       div{
         gap: 0.5rem;
         font-size: medium;

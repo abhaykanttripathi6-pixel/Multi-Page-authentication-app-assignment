@@ -309,7 +309,7 @@ const ModalWrapper = styled.div`
   @media (max-width: 35rem) {
 
     .addEmployeeWrapper{
-      padding: 1rem;
+      padding: 1rem 0.5rem;
 
       .head{
 
@@ -332,7 +332,7 @@ const ModalWrapper = styled.div`
         }
 
         input{
-          padding: 0.5rem;
+          padding: 0.4rem 0.3rem;
       }
 
       .form-group{
@@ -342,7 +342,7 @@ const ModalWrapper = styled.div`
         .dept, .emp_status{
 
           select{
-            padding: 0.5rem;
+            padding: 0.4rem 0.3rem;
           }
         }
       }
