@@ -67,7 +67,7 @@ const Login = () => {
 
                         <div className="form-group">
                             <label htmlFor="user-password">Password</label>
-                            <input id='user-password' type="password" placeholder='eg:xyz@12357' value={formData.password} onChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))} />
+                            <input id='user-password' type="password" placeholder='••••••••' value={formData.password} onChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))} />
                         </div>
 
                         <button>Sign in</button>

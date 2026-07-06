@@ -91,7 +91,6 @@ const HeroWrapper = styled.div`
 
     .btn-wrapper{
         display: flex;
-        justify-content: center;
         align-items: center;
 
         button{
@@ -108,6 +107,7 @@ const HeroWrapper = styled.div`
         cursor: pointer;
 
         display: flex;
+        justify-content: center;
         align-items: center;
         gap: 0.5rem;
 

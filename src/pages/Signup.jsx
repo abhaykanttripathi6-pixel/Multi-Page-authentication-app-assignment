@@ -100,12 +100,12 @@ const Signup = () => {
 
                         <div className="form-group">
                             <label htmlFor="user-password">Password</label>
-                            <input id='user-password' type="password" placeholder='eg:xyz@12357' name='password' value={formData.password} onChange={(e) => handleInput(e)} />
+                            <input id='user-password' type="password" placeholder='eg:xyZ@12357' name='password' value={formData.password} onChange={(e) => handleInput(e)} />
                         </div>
 
                         <div className="form-group">
                             <label htmlFor="confim-password">Confirm Password</label>
-                            <input id='confirm-password' type="password" placeholder='eg:xyz@12357' name='confirmPassword' value={formData.confirmPassword} onChange={(e) => handleInput(e)} />
+                            <input id='confirm-password' type="password" placeholder='eg:xyZ@12357' name='confirmPassword' value={formData.confirmPassword} onChange={(e) => handleInput(e)} />
                         </div>
 
                         <button>Create account</button>

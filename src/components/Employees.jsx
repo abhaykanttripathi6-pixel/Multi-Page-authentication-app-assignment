@@ -795,7 +795,7 @@ const EmployeesWrapper = styled.div`
         }
 
         .joined{
-          font-size: 12px;
+          font-size: 10px;
         }
 
         .salary{
