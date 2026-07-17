@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../context/AuthProvider';
+import { MdOutlineRemoveRedEye } from "react-icons/md";
+import { FaRegEyeSlash } from "react-icons/fa";
+
 
 const Signup = () => {
 
@@ -18,6 +21,11 @@ const Signup = () => {
 
     const [error, setError] = useState(null);
 
+    const [showEyeIcon, setShowEyeIcon] = useState({
+        pass: false,
+        confirm_Pass: false
+    })
+
     const handleInput = (e) => {
         const { name, value } = e.target;
         return setFormData(prev => ({ ...prev, [name]: value }));
@@ -26,20 +34,20 @@ const Signup = () => {
     const validateForm = () => {
         let err;
 
-        const {username, emailAddress, password, confirmPassword} = formData;
-        if(!username && !emailAddress && !password && !confirmPassword) return err = 'Please fill all the required field.'
+        const { username, emailAddress, password, confirmPassword } = formData;
+        if (!username && !emailAddress && !password && !confirmPassword) return err = 'Please fill all the required field.'
 
-        if(state.find(data=>data.username.trim() === formData.username.trim()) && state.find(data=>data.emailAddress.trim() === formData.emailAddress.trim())) return err = 'Account already exist.'
+        if (state.find(data => data.username.trim() === formData.username.trim()) && state.find(data => data.emailAddress.trim() === formData.emailAddress.trim())) return err = 'Account already exist.'
 
         //validate username;
         if (!username) return err = 'Please fill the username.';
         if (!/^[a-zA-Z0-9 _-]+$/.test(username)) return err = 'Please enter valid username';
-        if (state.find(data=>data.username.trim() === formData.username.trim() )) return err = 'Username already exists.'
+        if (state.find(data => data.username.trim() === formData.username.trim())) return err = 'Username already exists.'
 
         //validate email;
         if (!emailAddress) return err = 'Please fill your email address.';
         if (!/^[a-zA-Z0-9]+@gmail.com$/.test(emailAddress)) return err = 'Please enter valid email address.';
-        if (state.find(data=>data.emailAddress.trim() === formData.emailAddress.trim() )) return err = 'Email address is invalid';
+        if (state.find(data => data.emailAddress.trim() === formData.emailAddress.trim())) return err = 'Email address is invalid';
 
         //validate password;
         if (!password) return err = 'Please fill the password';
@@ -87,7 +95,7 @@ const Signup = () => {
                 }
 
                 <div className="userInput">
-                    <form onSubmit={(e)=>handleSubmit(e)}>
+                    <form onSubmit={(e) => handleSubmit(e)}>
                         <div className="form-group">
                             <label htmlFor="username">Username</label>
                             <input id='username' type="text" placeholder='Enter your name' name='username' value={formData.username} onChange={(e) => handleInput(e)} />
@@ -100,12 +108,31 @@ const Signup = () => {
 
                         <div className="form-group">
                             <label htmlFor="user-password">Password</label>
-                            <input id='user-password' type="password" placeholder='eg:xyZ@12357' name='password' value={formData.password} onChange={(e) => handleInput(e)} />
+                            <div>
+                                <input id='user-password' type={showEyeIcon.pass ? 'text' : 'password'} placeholder='eg:xyZ@12357' name='password' value={formData.password} onChange={(e) => handleInput(e)} />
+
+                                {
+                                    formData.password &&
+                                    <button type='button' className='pass_reveal-btn'
+                                        onClick={() => setShowEyeIcon({ ...showEyeIcon, pass: !showEyeIcon.pass })}
+                                    >{showEyeIcon.pass ? <FaRegEyeSlash /> : <MdOutlineRemoveRedEye />}</button>
+                                }
+                            </div>
+
                         </div>
 
                         <div className="form-group">
                             <label htmlFor="confim-password">Confirm Password</label>
-                            <input id='confirm-password' type="password" placeholder='eg:xyZ@12357' name='confirmPassword' value={formData.confirmPassword} onChange={(e) => handleInput(e)} />
+                            <div>
+                                <input id='confirm-password' type={showEyeIcon.confirm_Pass ? 'text' : 'password'} placeholder='eg:xyZ@12357' name='confirmPassword' value={formData.confirmPassword} onChange={(e) => handleInput(e)} />
+
+                                {
+                                    formData.confirmPassword &&
+                                    <button type='button' className='pass_reveal-btn'
+                                        onClick={() => setShowEyeIcon({ ...showEyeIcon, confirm_Pass: !showEyeIcon.confirm_Pass })}
+                                    >{showEyeIcon.confirm_Pass ? <FaRegEyeSlash /> : <MdOutlineRemoveRedEye />}</button>
+                                }
+                            </div>
                         </div>
 
                         <button>Create account</button>
@@ -179,6 +206,7 @@ const SignupWrapper = styled.div`
                     }
 
                     input{
+                        width: 100%;
                         padding: 0.7rem;
                         border: 1px solid black;
                         outline: none;
@@ -188,6 +216,20 @@ const SignupWrapper = styled.div`
                         &:focus{
                             border-color: rgb(38, 86, 218);
                             box-shadow: 1px 1px 3px 3px rgba(38, 86, 218, 0.2);
+                        }
+                    }
+
+                    div{
+                        position: relative;
+                        .pass_reveal-btn{
+                            padding: 0.3rem;
+                            display: flex;
+                            background-color: transparent;
+                            color: black;
+                            font-size: 20px;
+                            position: absolute;
+                            top: 12%;
+                            right: 1%;
                         }
                     }
 

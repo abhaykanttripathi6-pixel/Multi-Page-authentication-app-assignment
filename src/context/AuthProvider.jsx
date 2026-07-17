@@ -26,6 +26,7 @@ const AuthProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem('userSignupInfo', JSON.stringify(state));
   }, [state])
+  
 
   return (
     <AuthContext.Provider value={{state, addSignupInfo, authenticateUser, signOutUser, userAuthenticated}}>

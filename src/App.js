@@ -9,6 +9,7 @@ import Dashboard from './pages/Dashboard';
 import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/ProtectedRoute';
 import Profile from './pages/Profile';
+import AuthenticatedRoute from './components/AuthenticatedRoute';
 
 function App() {
   return (
@@ -17,8 +18,8 @@ function App() {
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/about' element={<About />} />
-        <Route path='/login' element={<Login />} />
-        <Route path='/signup' element={<Signup />} />
+        <Route path='/login' element={<AuthenticatedRoute><Login /></AuthenticatedRoute>} />
+        <Route path='/signup' element={<AuthenticatedRoute><Signup /></AuthenticatedRoute>} />
         <Route path='/profile/:userId' element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path='/dashboard' element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path='*' element={<NotFound />} />

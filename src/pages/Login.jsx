@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../context/AuthProvider';
+import { MdOutlineRemoveRedEye } from "react-icons/md";
+import { FaRegEyeSlash } from "react-icons/fa";
 
 const Login = () => {
 
@@ -14,6 +16,8 @@ const Login = () => {
         password: ''
     });
 
+    const [showEyeIcon, setShowEyeIcon] = useState(false);
+
     const [error, setError] = useState(null);
 
     const validateFormData = () => {
@@ -21,7 +25,7 @@ const Login = () => {
         const { emailAddress, password } = formData;
 
         const user = state.find(data => data.emailAddress.trim() === emailAddress.trim() && data.password === password);
-        
+
         if (!user) {
             return "Invalid email address or password.";
         }
@@ -67,7 +71,13 @@ const Login = () => {
 
                         <div className="form-group">
                             <label htmlFor="user-password">Password</label>
-                            <input id='user-password' type="password" placeholder='••••••••' value={formData.password} onChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))} />
+                            <input id='user-password' type={showEyeIcon ? 'text' : 'password'} placeholder='••••••••' value={formData.password} onChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))} />
+                            {
+                                formData.password &&
+                                <button type='button' className='pass_reveal-btn'
+                                    onClick={() => setShowEyeIcon(!showEyeIcon)}
+                                >{showEyeIcon ? <FaRegEyeSlash /> : <MdOutlineRemoveRedEye />}</button>
+                            }
                         </div>
 
                         <button>Sign in</button>
@@ -77,8 +87,8 @@ const Login = () => {
                         <p>Don't have an account? <Link to={'/signup'}>Create Account</Link></p>
                     </div>
                 </div>
-            </div>
-        </LoginWrapper>
+            </div >
+        </LoginWrapper >
     )
 }
 
@@ -135,11 +145,12 @@ const LoginWrapper = styled.div`
                     display: flex;
                     flex-direction: column;
                     gap: 0.5rem;
+                    position: relative;
 
                     label{
                         font-size: small;
                     }
-
+                        
                     input{
                         padding: 0.7rem;
                         border: 1px solid black;
@@ -152,6 +163,18 @@ const LoginWrapper = styled.div`
                             box-shadow: 1px 1px 3px 3px rgba(38, 86, 218, 0.2);
                         }
                     }
+
+                    .pass_reveal-btn{
+                        padding: 0.3rem;
+                        display: flex;
+                        background-color: transparent;
+                        color: black;
+                        font-size: 20px;
+                        position: absolute;
+                        top: 45%;
+                        right: 1%;
+                    }
+
 
                 }
                 button{
