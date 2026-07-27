@@ -177,8 +177,8 @@ const OverviewWrapper = styled.div`
 
     .employeesInfoCard-wrapper{
         display: grid;
-        grid-template-columns: repeat(auto-fit, 250px);
-        gap: 4.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+        gap: 5rem;
 
         div{
             padding: 1rem 1.5rem;
