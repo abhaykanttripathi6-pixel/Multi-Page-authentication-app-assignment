@@ -772,7 +772,7 @@ const EmployeesWrapper = styled.div`
           }
 
           .name-role p:last-child{
-              font-size: 8px;
+              font-size: 10px;
           }    
         }
 
