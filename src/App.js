@@ -10,10 +10,11 @@ import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/ProtectedRoute';
 import Profile from './pages/Profile';
 import AuthenticatedRoute from './components/AuthenticatedRoute';
+import styled from 'styled-components';
 
 function App() {
   return (
-    <div className="App">
+    <AppWrapper>
       <NavBar />
       <Routes>
         <Route path='/' element={<Home />} />
@@ -24,8 +25,14 @@ function App() {
         <Route path='/dashboard' element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path='*' element={<NotFound />} />
       </Routes>
-    </div>
+    </AppWrapper>
   );
 }
 
 export default App;
+
+const AppWrapper = styled.div`
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+`

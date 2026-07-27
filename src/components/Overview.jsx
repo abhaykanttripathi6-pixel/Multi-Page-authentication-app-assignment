@@ -106,7 +106,7 @@ const Overview = ({setShowMenu}) => {
                 </div>
 
                 <div className="employees-statusWrapper">
-                    <h5>Headcount by department</h5>
+                    <h5>Employees Status</h5>
                     {
                         ['Active', 'Inactive', 'On Leave'].map((data, index) => {
                             const totalEmployees = state.filter(empData => empData.status === data).length;
@@ -156,11 +156,11 @@ export default Overview
 
 const OverviewWrapper = styled.div`
     flex: 5;
-    padding: 2rem;
+    padding: 1.5rem 2rem;
     background-color: rgba(0,0,0,0.05);
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
 
     .greet{
         display: flex;
@@ -178,7 +178,7 @@ const OverviewWrapper = styled.div`
     .employeesInfoCard-wrapper{
         display: grid;
         grid-template-columns: repeat(auto-fit, 250px);
-        gap: 4.3rem;
+        gap: 4.5rem;
 
         div{
             padding: 1rem 1.5rem;
@@ -187,7 +187,7 @@ const OverviewWrapper = styled.div`
             border-radius: 1rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.5rem;
 
             p{
                 font-size: medium;
@@ -195,7 +195,7 @@ const OverviewWrapper = styled.div`
                 color: gray;
             }
             span{
-                font-size: 3rem;
+                font-size: 2.5rem;
                 font-weight: 800;
             }
         }
@@ -203,20 +203,20 @@ const OverviewWrapper = styled.div`
 
     .status-wrapper{
         display: flex;
-        gap: 3rem;
+        gap: 4.5rem;
 
         .department-statusWrapper, .employees-statusWrapper{
             flex: 1;
-            padding: 2rem;
+            padding: 1.5rem;
             background-color: white;
             border: 2px solid rgba(0,0,0,0.1);
             border-radius: 1rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.8rem;
 
             h5{
-                font-size: x-large;
+                font-size: 20px;
                 font-weight: 600;
             }
 
@@ -229,6 +229,7 @@ const OverviewWrapper = styled.div`
                     display: flex;
                     justify-content: space-between;
                     color: rgba(0,0,0,0.7);
+                    font-size: 14px;
 
                     span:last-child{
                         color: rgba(0,0,0,0.5);
@@ -237,7 +238,7 @@ const OverviewWrapper = styled.div`
 
                 .progressbar{
                     width: 100%;
-                    padding: 5px;
+                    padding: 4px;
                     background-color: rgba(0,0,0,0.1);
                     border-radius: 1rem;
                     position: relative;
@@ -250,11 +251,11 @@ const OverviewWrapper = styled.div`
 
     @media (max-width: 95rem){
         flex: 5;
-    padding: 2rem;
-    background-color: rgba(0,0,0,0.05);
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+        padding: 2rem;
+        background-color: rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
 
     .greet{
         display: flex;
@@ -273,74 +274,9 @@ const OverviewWrapper = styled.div`
         display: grid;
         grid-template-columns: repeat(auto-fit, 200px);
         gap: 3rem;
-
-        div{
-            padding: 1rem 1.5rem;
-            border: 2px solid rgba(0,0,0,0.1);
-            background-color: white;
-            border-radius: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-
-            p{
-                font-size: medium;
-                font-weight: 500;
-                color: gray;
-            }
-            span{
-                font-size: 3rem;
-                font-weight: 800;
-            }
-        }
+        row-gap: 2rem;
     }
 
-    .status-wrapper{
-        display: flex;
-        gap: 2rem;
-
-        .department-statusWrapper, .employees-statusWrapper{
-            flex: 1;
-            padding: 2rem;
-            background-color: white;
-            border: 2px solid rgba(0,0,0,0.1);
-            border-radius: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-
-            h5{
-                font-size: x-large;
-                font-weight: 600;
-            }
-
-            .department-status, .employees-status{
-                display: flex;
-                flex-direction: column;
-                gap: 0.5rem;
-
-                .status{
-                    display: flex;
-                    justify-content: space-between;
-                    color: rgba(0,0,0,0.7);
-
-                    span:last-child{
-                        color: rgba(0,0,0,0.5);
-                    }
-                }
-
-                .progressbar{
-                    width: 100%;
-                    padding: 5px;
-                    background-color: rgba(0,0,0,0.1);
-                    border-radius: 1rem;
-                    position: relative;
-                }
-
-            }
-
-        }
-    }
     }
 
     @media (max-width: 62rem){
@@ -365,6 +301,10 @@ const OverviewWrapper = styled.div`
             padding: 1rem ;
             gap: 0.5rem;
 
+            p{
+                font-size: 14px;
+            }
+
             span{
                 font-size: 2rem;
                 font-weight: 800;
@@ -372,17 +312,22 @@ const OverviewWrapper = styled.div`
         }
     }
 
-    .status-wrapper .department-statusWrapper, .employees-statusWrapper{
+    .status-wrapper{
+        display: flex;
+        gap: 2.5rem;
+
+        .department-statusWrapper, .employees-statusWrapper{
             flex: 1;
             padding: 1rem;
             gap: 0.8rem;
 
             h5{
-                font-size: 20px;
+                font-size: medium;
                 font-weight: 600;
             }
         }
     }
+}
 
     @media (max-width: 43rem){
         padding: 1rem 1.5rem;
@@ -442,13 +387,17 @@ const OverviewWrapper = styled.div`
             font-size: medium;
 
             h4{ 
-                font-size: 1.5rem;
+                font-size: x-large;
+            }
+
+            p{
+                font-size: 14px;
             }
         }
 
         .employeesInfoCard-wrapper{
             display: grid;
-            grid-template-columns: repeat(auto-fit, 180px);
+            grid-template-columns: repeat(auto-fit, 1fr);
             gap: 1rem;
 
             div{
@@ -474,12 +423,13 @@ const OverviewWrapper = styled.div`
                 padding: 1rem;
                 gap: 0.5rem;
 
-                h5{
-                    font-size: medium;
-                    font-weight: 600;
-                }
-
             }
+        }
+    }
+
+    @media (max-width: 25rem){
+        .employeesInfoCard-wrapper{
+            grid-template-columns: repeat(auto-fit, 155px);
         }
     }
 `

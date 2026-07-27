@@ -322,15 +322,14 @@ const EmployeesWrapper = styled.div`
         font-size: 14px;
 
         .intro{
-          width: 16%;
+          width: 20%;
           display: flex;
           align-items: center;
           gap: 0.5rem;
-          /* white-space: nowrap; */
 
           .avatar{
-            height: 2.5rem;
-            width: 2.5rem;
+            min-height: 2.5rem;
+            min-width: 2.5rem;
             border-radius: 50%;
             background-color: rgba(238, 82, 82, 0.2);
 
@@ -345,7 +344,6 @@ const EmployeesWrapper = styled.div`
           }
 
           .name-role{
-            white-space: nowrap;
             font-weight: 600;
             text-transform: capitalize;
             
@@ -378,11 +376,11 @@ const EmployeesWrapper = styled.div`
           align-items: center;
 
           span{
-           display: inline-block;
-           padding: 0.5rem 0.8rem;
-           border-radius: 1rem;
-           background-color: rgba(0, 128, 0, 0.1);
-           color:  rgba(0, 128, 0, 0.8);
+            display: inline-block;
+            padding: 0.5rem 0.8rem;
+            border-radius: 1rem;
+            background-color: rgba(0, 128, 0, 0.1);
+            color:  rgba(0, 128, 0, 0.8);
           }
         }
 
@@ -394,6 +392,7 @@ const EmployeesWrapper = styled.div`
           display: flex;
           justify-content: center;
           align-items: center;
+          white-space: nowrap;
         }
 
         .salary{
@@ -532,17 +531,16 @@ const EmployeesWrapper = styled.div`
 
           .intro{
             width: 16%;
-            gap: 0.5rem;
+            gap: 0.2rem;
 
             .avatar{
-              height: 2rem;
-              width: 2rem;
+              min-height: 1.5rem;
+              min-width: 1.5rem;
               border-radius: 50%;
-              font-size: medium;
+              font-size: 14px;
             }
 
             .name-role{
-              white-space: normal;
               word-wrap: break-word;
             
               p:last-child{
@@ -559,15 +557,16 @@ const EmployeesWrapper = styled.div`
           .status span{
            padding: 0.4rem 0.6rem;
            border-radius: 0.8rem;
+           white-space: nowrap;
           }
         }
 
         .joined{
-          font-size: 14px;
+          font-size: 10px !important;
         }
 
         .salary{
-          font-size: 14px;
+          font-size: 10px !important;
         }
 
         .actions{
@@ -714,12 +713,12 @@ const EmployeesWrapper = styled.div`
   
 
   @media (max-width: 35rem){
-    padding: 0.8rem;
+    padding: 0.6rem;
 
     .header{
       div{
         gap: 0.5rem;
-        font-size: 12px;
+        font-size: 11px;
 
         h1{
           font-size: 2rem;
@@ -754,8 +753,8 @@ const EmployeesWrapper = styled.div`
     }
 
     .title{
-      gap: 1.5rem;
-      font-size: x-small;
+      gap: 0.9rem;
+      font-size: 9px;
     }  
 
     .employeesDetails-wrapper{
@@ -763,10 +762,10 @@ const EmployeesWrapper = styled.div`
 
       .employee-details{
         gap: 0.3rem;
-        font-size: 10px;
+        font-size: 8px;
 
         .intro{
-          width: 4.5rem;
+          width: 3.8rem;
 
           .avatar{
             display: none;
@@ -795,11 +794,11 @@ const EmployeesWrapper = styled.div`
         }
 
         .joined{
-          font-size: 10px;
+          font-size: 8px;
         }
 
         .salary{
-          font-size: 12px;
+          font-size: 8px;
         }
 
         .actions{
@@ -811,7 +810,7 @@ const EmployeesWrapper = styled.div`
 
           button{
             border-radius: 0.3rem;
-            font-size: x-small;
+            font-size: 9px;
           }
 
           button:first-child{

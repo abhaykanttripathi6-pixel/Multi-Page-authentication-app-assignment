@@ -40,10 +40,10 @@ const Dashboard = () => {
 export default Dashboard
 
 const DashboardWrapper = styled.div`
-    min-height: 100vh;
+    flex: 1;
     width: 100%;
     display: flex;
-    position: absolute;
+    position: relative;
 
     .sidebar{
         flex: 1;

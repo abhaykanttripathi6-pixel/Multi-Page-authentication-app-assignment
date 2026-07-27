@@ -86,7 +86,7 @@ const AddEmployeeModal = ({ setShowModal, empToEdit, showModal, setEmpToEdit }) 
       <div className="addEmployeeWrapper">
         <div className="head">
           <h2>Add new employee</h2>
-          <button onClick={() => setShowModal(false)}><RxCross2 /></button>
+          <button onClick={handleCancel}><RxCross2 /></button>
         </div>
 
         {
