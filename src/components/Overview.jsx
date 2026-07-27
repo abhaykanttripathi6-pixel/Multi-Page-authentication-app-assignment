@@ -156,7 +156,7 @@ export default Overview
 
 const OverviewWrapper = styled.div`
     flex: 5;
-    padding: 1.5rem 2rem;
+    padding: 1.4rem 2rem;
     background-color: rgba(0,0,0,0.05);
     display: flex;
     flex-direction: column;
