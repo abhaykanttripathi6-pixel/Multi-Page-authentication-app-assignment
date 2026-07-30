@@ -762,7 +762,7 @@ const EmployeesWrapper = styled.div`
 
       .employee-details{
         gap: 0.3rem;
-        font-size: 8px;
+        font-size: 9px;
 
         .intro{
           width: 3.8rem;
@@ -772,7 +772,7 @@ const EmployeesWrapper = styled.div`
           }
 
           .name-role p:last-child{
-              font-size: 8px;
+              font-size: 10px;
           }    
         }
 
