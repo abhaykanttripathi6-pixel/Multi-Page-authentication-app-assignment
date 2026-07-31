@@ -10,7 +10,6 @@ import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/ProtectedRoute';
 import Profile from './pages/Profile';
 import AuthenticatedRoute from './components/AuthenticatedRoute';
-import styled from 'styled-components';
 
 function App() {
   return (
