@@ -13,25 +13,24 @@ const Profile = () => {
 
     const [user, setUser] = useState(null);
 
-    const loadUser = async () => {
-        setLoading(true);
-
-        await new Promise((resolve) => {
-            setTimeout(resolve, 1000);
-        });
-
-        const user = state.find(
-            userdata => userdata.id === Number(userId)
-        );
-        setUser(user);
-        setLoading(false);
-    };
-
+    
     useEffect(() => {
-        loadUser();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
 
+        const loadUser = async () => {
+            setLoading(true);
+
+            await new Promise((resolve) => {
+                setTimeout(resolve, 1000);
+            });
+
+            const user = state.find(
+                userdata => userdata.id === Number(userId)
+            );
+            setUser(user);
+            setLoading(false);
+        };
+        loadUser();
+    }, [state, userId]);
 
     if (loading) {
         return (

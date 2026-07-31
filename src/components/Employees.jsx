@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import AddEmployeeModal from './AddEmployeeModal';
 import { createPortal } from 'react-dom';
@@ -20,9 +20,26 @@ const Employees = ({setShowMenu}) => {
 
   const { state, removeEmployeeData } = useEmployeeContext();
 
+  let empDataToShow = state;
+
+  if (filterTerm.searchTerm !== '') {
+    
+    empDataToShow = empDataToShow.filter((data) => (
+      data.employeeName.trim().toLowerCase().includes(filterTerm.searchTerm.trim().toLowerCase()) ||
+      data.role.trim().toLowerCase().includes(filterTerm.searchTerm.toLowerCase()) ||
+      data.department.trim().toLowerCase().includes(filterTerm.searchTerm.trim().toLowerCase())
+    ));
+    
+  }
+
+  if (filterTerm.statusTerm !== 'All') {
+    empDataToShow = empDataToShow.filter((data) => data.status === filterTerm.statusTerm);
+  }
+
   const handleDelete = (id) => {
     const verify = window.confirm('Do you want to remove this employee ?')
-    if (verify) return removeEmployeeData(id);
+    if (verify) removeEmployeeData(id);
+    if(currentPage>1 && empDataToShow.length%5===1) setCurrentPage(prev=>prev-1);
     return;
   }
 
@@ -31,20 +48,10 @@ const Employees = ({setShowMenu}) => {
     setEmpToEdit(dataToEdit);
   }
 
-  let empDataToShow = state;
-
-  if (filterTerm.searchTerm !== '') {
-    empDataToShow = empDataToShow.filter((data) => (
-      data.name.trim().toLowerCase().includes(filterTerm.searchTerm.trim().toLowerCase()) ||
-      data.role.trim().toLowerCase().includes(filterTerm.searchTerm.toLowerCase()) ||
-      data.department.trim().toLowerCase().includes(filterTerm.searchTerm.trim().toLowerCase())
-    ));
-  }
-
-  if (filterTerm.statusTerm !== 'All') {
-    empDataToShow = empDataToShow.filter((data) => data.status === filterTerm.statusTerm);
-  }
-
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filterTerm])
+  
 
   return (
     <EmployeesWrapper onClick={()=>setShowMenu(false)}>
@@ -168,7 +175,7 @@ const Employees = ({setShowMenu}) => {
                         <span>{joiningDate}</span>
                       </div>
                       <div className="salary">
-                        <span>{new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(salary)}</span>
+                        <span>{salary===0?'Unpaid':new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(salary)}</span>
                       </div>
 
                       <div className="actions">
@@ -213,6 +220,7 @@ export default Employees
 
 const EmployeesWrapper = styled.div`
   flex: 5;
+  min-height: calc(100vh - 78px);
   padding: 2rem;
   background-color: rgba(0,0,0,0.05);
   display: flex;
@@ -322,7 +330,7 @@ const EmployeesWrapper = styled.div`
         font-size: 14px;
 
         .intro{
-          width: 20%;
+          width: 16%;
           display: flex;
           align-items: center;
           gap: 0.5rem;
@@ -346,6 +354,8 @@ const EmployeesWrapper = styled.div`
           .name-role{
             font-weight: 600;
             text-transform: capitalize;
+            min-width: 0;
+            overflow-wrap: break-word;
             
             p:last-child{
                 font-size: 12px;
@@ -541,7 +551,7 @@ const EmployeesWrapper = styled.div`
             }
 
             .name-role{
-              word-wrap: break-word;
+              font-size: 10px;
             
               p:last-child{
                 font-size: 8px;
@@ -562,11 +572,11 @@ const EmployeesWrapper = styled.div`
         }
 
         .joined{
-          font-size: 10px !important;
+          font-size: 11px;
         }
 
         .salary{
-          font-size: 10px !important;
+          font-size: 8px ;
         }
 
         .actions{
@@ -611,7 +621,6 @@ const EmployeesWrapper = styled.div`
     .header{
       div{
         gap: 0.5rem;
-        font-size: medium;
 
         h1{
           font-size: 2rem;
@@ -660,19 +669,21 @@ const EmployeesWrapper = styled.div`
         .department span{
           padding: 0.4rem 0.6rem;
           border-radius: 0.8rem;
+          font-size: 11px;
         }
 
         .status span{
           padding: 0.4rem 0.6rem;
           border-radius: 0.8rem;
+          font-size: 11px;
         }
 
         .joined{
-          font-size: 14px;
+          font-size: 12px !important;
         }
 
         .salary{
-          font-size: 14px;
+          font-size: 12px !important;
         }
 
         .actions{
@@ -745,6 +756,7 @@ const EmployeesWrapper = styled.div`
       select{
         padding: 0.3rem;
         border-radius: 0.5rem;
+        font-size: 13px;
       }
 
       p{
@@ -770,7 +782,7 @@ const EmployeesWrapper = styled.div`
           .avatar{
             display: none;
           }
-
+      
           .name-role p:last-child{
               font-size: 10px;
           }    
@@ -793,14 +805,6 @@ const EmployeesWrapper = styled.div`
           }
         }
 
-        .joined{
-          font-size: 8px;
-        }
-
-        .salary{
-          font-size: 8px;
-        }
-
         .actions{
           flex:1;
           flex-direction: column;
@@ -811,6 +815,7 @@ const EmployeesWrapper = styled.div`
           button{
             border-radius: 0.3rem;
             font-size: 9px;
+            font-weight: 600;
           }
 
           button:first-child{

@@ -34,14 +34,14 @@ const AddEmployeeModal = ({ setShowModal, empToEdit, showModal, setEmpToEdit }) 
     if (!employeeData.employeeName.trim()) {
       return err = 'Name is required.'
     } else if (!/^[a-zA-Z ]{1,30}$/.test(employeeData.employeeName.trim())) {
-      return err = 'Please enter a valid name.'
+      return err = 'Name can contain only letters and spaces up to 30 characters.'
     }
 
     //role validation;
     if (!employeeData.role.trim()) {
       return err = 'Job title is required.'
     } else if (!/^[a-zA-Z _-]{1,25}$/.test(employeeData.role.trim())) {
-      return err = 'Please enter a valid job title.'
+      return err = 'Job title can contain only letters and spaces up to 25 characters.'
     }
 
     //date validation;

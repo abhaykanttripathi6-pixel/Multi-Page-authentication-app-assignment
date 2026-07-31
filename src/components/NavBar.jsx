@@ -261,7 +261,7 @@ const NavBarWrapper = styled.div`
 
         .mid ul{
             gap: 0;
-            font-size: x-small;
+            font-size: 12px;
 
             a{  
                 padding:0.4rem 0.6rem;

@@ -14,7 +14,7 @@ import styled from 'styled-components';
 
 function App() {
   return (
-    <AppWrapper>
+    <div>
       <NavBar />
       <Routes>
         <Route path='/' element={<Home />} />
@@ -25,14 +25,8 @@ function App() {
         <Route path='/dashboard' element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path='*' element={<NotFound />} />
       </Routes>
-    </AppWrapper>
+    </div>
   );
 }
 
 export default App;
-
-const AppWrapper = styled.div`
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-`

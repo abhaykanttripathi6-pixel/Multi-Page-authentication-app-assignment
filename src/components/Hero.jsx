@@ -55,7 +55,7 @@ const Hero = () => {
 export default Hero
 
 const HeroWrapper = styled.div`
-    height: calc(100vh - 107px);
+    height: calc(100vh - 75px);
     background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 60%, #2563eb 100%);
     display: flex;
     flex-direction: column;
@@ -163,8 +163,8 @@ const HeroWrapper = styled.div`
     }
 
     @media (max-width: 62rem){
-        height: calc(100vh - 65px);
-        gap: 2rem;
+        height: calc(100vh - 60px);
+        gap: 4rem;
 
         .intro{
             width: 75%;
@@ -247,7 +247,7 @@ const HeroWrapper = styled.div`
     }
 
     @media (max-width: 30rem){
-        gap: 2rem;
+        gap: 3rem;
 
         .intro{
             width: 80%;
@@ -269,11 +269,11 @@ const HeroWrapper = styled.div`
 
         .achievements{
             display: grid;
-            grid-template-columns: repeat(4, 50px);
-            gap: 3rem;
+            grid-template-columns: repeat(2, 150px);
+            gap: 2rem 1rem;
 
             div h1{
-                font-size: 2rem;
+                font-size: 2.5rem;
             }
 
             div p{

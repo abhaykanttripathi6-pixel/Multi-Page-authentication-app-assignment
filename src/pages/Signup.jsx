@@ -40,12 +40,11 @@ const Signup = () => {
         if (state.find(data => data.username.trim() === formData.username.trim()) && state.find(data => data.emailAddress.trim() === formData.emailAddress.trim())) return err = 'Account already exist.'
 
         //validate username;
-        if (!username) return err = 'Please fill the username.';
-        if (!/^[a-zA-Z0-9 _-]+$/.test(username)) return err = 'Please enter valid username';
-        if (state.find(data => data.username.trim() === formData.username.trim())) return err = 'Username already exists.'
+        if (!username) return err = 'Please enter the username.';
+        if (!/^[a-zA-Z0-9 _-]{1,30}$/.test(username)) return err = 'Username is allowed only up to 30 characters.';
 
         //validate email;
-        if (!emailAddress) return err = 'Please fill your email address.';
+        if (!emailAddress) return err = 'Please enter your email address.';
         if (!/^[a-zA-Z0-9]+@gmail.com$/.test(emailAddress)) return err = 'Please enter valid email address.';
         if (state.find(data => data.emailAddress.trim() === formData.emailAddress.trim())) return err = 'Email address is invalid';
 
